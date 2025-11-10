@@ -49,6 +49,9 @@ function main() {
 	const objLoader = new OBJLoader();
 	const mtlLoader = new MTLLoader();
 
+	const gunHolder = new THREE.Object3D();
+	scene.add(gunHolder);
+
 	mtlLoader.load("ak-74/PSX_AK-74.mtl", (mtl) => {
 		mtl.preload();
 		objLoader.setMaterials(mtl);
@@ -58,7 +61,7 @@ function main() {
 			gun = root;
 			gun.rotateY(Math.PI);
 
-
+			gunHolder.add(gun);
 		});
 	});
 
@@ -89,8 +92,14 @@ function main() {
 			controls.moveRight(velocity.x);
 			controls.moveForward(velocity.z);
 
-			gun.rotation.y = -camera.rotation.y;
-			gun.position.set(camera.position.x - 0.125, camera.position.y - 0.25, camera.position.z - 0.3)
+			gunHolder.position.copy(camera.position);
+			gunHolder.quaternion.copy(camera.quaternion);
+			gunHolder.translateX(0.35);
+			gunHolder.translateY(-0.25);
+			gunHolder.translateZ(-0.4);
+
+			// gun.rotation.y = -camera.rotation.y;
+			// gun.position.set(camera.position.x - 0.125, camera.position.y - 0.25, camera.position.z - 0.3)
 		}
 
 		renderer.render(scene, camera);
